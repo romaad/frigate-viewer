@@ -1,5 +1,10 @@
 # Frigate Viewer
 
+This fork packages **Frigate Viewer Tizen 6** for testing alongside the [original app](https://github.com/itsjustdeepred/frigate-viewer).
+Use [this fork’s releases](https://github.com/romaad/frigate-viewer/releases) or add `romaad/frigate-viewer` to Apps2Samsung under Your sources.
+The two packages have separate settings and signing histories. The fork includes the Tizen layout fixes, snapshot fallback,
+and a retry dialog for streams the TV cannot decode.
+
 A Samsung TV app for [Frigate](https://frigate.video), the open source NVR. It shows your cameras live, the events
 Frigate has found, what you saved, a search by object or by description and a timeline of each camera's day, all with
 the TV remote. It can follow more than one Frigate at once.
