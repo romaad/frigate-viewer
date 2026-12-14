@@ -199,3 +199,17 @@ h2 small{font-family:'Manrope',sans-serif;font-size:22px;color:#8893a7;margin-le
 .cam.disabled img.on{opacity:.35}
 .cam.disabled .disabledLabel{display:block;position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);
   padding:10px 22px;border-radius:12px;color:#fff;background:#581c1c;font-size:26px;font-weight:600}
+
+/* Full-screen audio. Leave OK and the transport controls for recordings. */
+#lhint{padding-right:460px}
+#sound{display:none;position:absolute;right:72px;bottom:26px;align-items:center;
+  padding:12px 18px;border:2px solid rgba(255,255,255,.65);border-radius:32px;
+  background:rgba(12,20,32,.92);color:#fff;font:600 23px 'Manrope',sans-serif;
+  cursor:pointer;transition:opacity .35s ease}
+#live.playing #sound{display:flex}
+#soundAction{margin:0 14px}
+#sound .shortcut{font:26px sans-serif;line-height:30px;width:32px;background:#fff;color:#182235;border-radius:8px}
+#sound.muted .waves,#sound:not(.muted) .cross{display:none}
+#live.quiet #sound{opacity:0}
+#live.quiet #sound:hover,#sound:focus{opacity:1}
+#sound:hover{border-color:#fff}

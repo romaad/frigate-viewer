@@ -628,6 +628,30 @@ function codecs() {
   if (!window.MediaSource) return '';
   return CODECS.filter(function (c) { return MediaSource.isTypeSupported('video/mp4; codecs="' + c + '"'); }).join();
 }
+function soundKey() {
+  var l = S.live;
+  return JSON.stringify([l.srv.id, l.cam.name, l.clip ? 'recording' : 'live']);
+}
+function paintSound() {
+  var muted = $('lvid').muted;
+  $('sound').classList.toggle('muted', muted);
+  $('soundAction').textContent = muted ? L.unmute : L.mute;
+}
+function loadSound() {
+  $('lvid').muted = (S.cfg.soundOn || []).indexOf(soundKey()) < 0;
+  paintSound();
+}
+function toggleSound() {
+  if (S.layer !== 'live' || !S.live || !$('live').classList.contains('playing')) return;
+  var v = $('lvid'), key = soundKey();
+  v.muted = !v.muted;
+  S.cfg.soundOn = (S.cfg.soundOn || []).filter(function (k) { return k !== key; });
+  if (!v.muted) S.cfg.soundOn.push(key);
+  try { store(); } catch (e) { /* remember for this session */ }
+  paintSound();
+  quietSoon();
+}
+$('sound').addEventListener('click', function () { this.blur(); toggleSound(); });
 function openLive(i) {
   if (!S.cams.length) return;
   i = (i + S.cams.length) % S.cams.length;
@@ -637,6 +661,7 @@ function openLive(i) {
   S.live = { idx: i, cam: cam, srv: server(cam.srv), gen: (S.live ? S.live.gen : 0) + 1 };
   S.layer = 'live';
   lv.className = 'on waiting';
+  loadSound();
   $('lname').textContent = cam.label + srvTag(cam.srv);
   badge(L.live, true);
   $('lhint').textContent = L.liveHint;
@@ -733,6 +758,7 @@ function play(srvId, cam, label, src, note, fallback) {
   S.live = { idx: -1, cam: { name: cam, label: label }, srv: s, clip: true, gen: (S.live ? S.live.gen : 0) + 1 };
   S.layer = 'live';
   lv.className = 'on waiting';
+  loadSound();
   $('lname').textContent = label + srvTag(srvId);
   badge(note, false);
   $('lhint').textContent = L.clipHint;
@@ -782,6 +808,7 @@ function closeLive() {
   closeStream();
   S.live = null;
   $('live').className = '';
+  $('lvid').muted = true;
   S.layer = 'main';
   setFocus(S.focus);
 }
@@ -955,6 +982,7 @@ document.addEventListener('keydown', function (e) {
     quietSoon();
     var l = S.live, v = $('lvid');
     if (isBack(k)) return closeLive();
+    if (k === K.DOWN) { if (!e.repeat) toggleSound(); return; }
     if (l && l.clip) {
       if (k === K.OK || k === K.PLAY || k === K.PAUSE || k === K.PLAYPAUSE) { if (e.repeat) return; if (v.paused) v.play().catch(function () {}); else v.pause(); return; }
       if (k === K.RIGHT || k === K.FF) { try { v.currentTime = Math.min((v.duration || 1e9) - 0.5, v.currentTime + 10); } catch (x) { /* not yet */ } return; }

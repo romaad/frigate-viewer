@@ -1,9 +1,9 @@
 # Frigate Viewer
 
-This fork packages **Frigate Viewer Tizen 6** for testing alongside the [original app](https://github.com/itsjustdeepred/frigate-viewer).
-Use [this fork’s releases](https://github.com/romaad/frigate-viewer/releases) or add `romaad/frigate-viewer` to Apps2Samsung under Your sources.
-The two packages have separate settings and signing histories. The fork includes the Tizen layout fixes, snapshot fallback,
-and a retry dialog for streams the TV cannot decode.
+This fork of [Frigate Viewer](https://github.com/itsjustdeepred/frigate-viewer) includes Tizen 6 layout fixes,
+a retry dialog for decoder failures and a full-screen audio control.
+Version 0.1.2 uses the original Frigate Viewer package ID. It updates a copy signed with the same author certificate.
+The earlier Frigate Viewer Tizen 6 package is separate. Install from [this fork’s releases](https://github.com/romaad/frigate-viewer/releases).
 
 A Samsung TV app for [Frigate](https://frigate.video), the open source NVR. It shows your cameras live, the events
 Frigate has found, what you saved, a search by object or by description and a timeline of each camera's day, all with
@@ -62,11 +62,16 @@ Recordings play as HLS when the TV can, as an mp4 otherwise.
 | Everywhere | Back | To the rail, then to Live, then out of the app |
 | Live | 1 to 9 | Open that camera full screen |
 | A camera full screen | Left, right, channel up and down | The camera before or after |
+| Full-screen live video or recording | Down | Mute or unmute |
 | A recording | OK or play/pause | Pause and resume |
 | A recording | Left, right, rewind, fast forward | Ten seconds back or ahead |
 | Timeline bar | Left, right | Five minutes back or ahead |
 | Timeline bar | Channel up and down, rewind, fast forward | The event after or before |
 | Timeline bar | OK | Play from the cursor |
+
+The sound button shows the action you can take. Press Down even when the controls have faded, or click
+the button. Sound starts muted and the TV remembers your choice per server and camera, separately for
+live video and recordings. The stream needs an audio track. Still pictures carry no audio.
 
 ## More than one Frigate
 
